@@ -4,8 +4,8 @@ name: Radar Emploi quotidien
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0 6 * * *'
-    - cron: '0 7 * * *'
+    - cron: '0 8 * * *'
+      timezone: 'Europe/Paris'
 
 permissions:
   contents: write
@@ -14,32 +14,23 @@ jobs:
   radar:
     name: Collecte quotidienne
     runs-on: ubuntu-latest
+    timeout-minutes: 10
 
     steps:
       - name: Recuperer le depot
         uses: actions/checkout@v4
 
-      - name: Verifier l'heure francaise
-        id: horaire
-        shell: bash
-        run: |
-          HEURE=$(TZ=Europe/Paris date +%H)
-          echo "heure=$HEURE" >> "$GITHUB_OUTPUT"
-
       - name: Installer Python
-        if: github.event_name == 'workflow_dispatch' || steps.horaire.outputs.heure == '08'
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
       - name: Executer le Radar Emploi
-        if: github.event_name == 'workflow_dispatch' || steps.horaire.outputs.heure == '08'
         env:
           RADAR_SOURCES_JSON: ${{ secrets.RADAR_SOURCES_JSON }}
         run: python radar/collecte_offres.py
 
       - name: Publier le bilan sur GitHub Pages
-        if: github.event_name == 'workflow_dispatch' || steps.horaire.outputs.heure == '08'
         shell: bash
         run: |
           if git diff --quiet -- radar_mouries.json; then
