@@ -1,10 +1,19 @@
 {
   "format": "mon_radar_emploi_radar",
   "version": 1,
-  "date": "2026-11-22",
+  "date": "2026-12-04",
   "compteurs": {
     "a_postuler": 0,
-    "a_etudier": 0
+    "a_etudier": 1
   },
-  "offres": []
+  "offres": [
+    {
+      "titre": "Coordinateur Service Desk (H/F)",
+      "entreprise": "Econocom",
+      "lieu": "Montpellier (34)",
+      "classement": "À étudier",
+      "description": "CDI. Coordination de 4 à 6 techniciens support, gestion des tickets GLPI et des escalades. Salaire à confirmer : Indeed affiche 30 à 32 k€ brut/an, le site d’Econocom indique une rémunération selon profil.",
+      "url": "https://carrieres.econocom.com/poste/rzn0op20e4-coordinateur-service-desk-hf/"
+    }
+  ]
 }
